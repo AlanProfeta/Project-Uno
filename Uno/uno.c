@@ -109,6 +109,7 @@ Mao inicializar_mao(Pilha *p){
     return m;
 }
 void mao_adicionar(Mao *m, Carta c){
+    if(c.valor == -1) return;
     m->mao[m->qtd] = c;
     m->qtd++;
 }
@@ -135,7 +136,7 @@ Jogo inicializar_jogo(){
     pilha_empilhar(&j.pilha[1], pilha_desempilhar(&j.pilha[0]));
     j.jogador=0;
     j.sentido=1;
-    while(pilha_topo(j.pilha[1]).cor == PRETO){
+    while(pilha_topo(j.pilha[1]).valor > 9){
         j.pilha[0] = inicializar_pilha(0);
         j.pilha[1] = inicializar_pilha(1);
         embaralhar_pilha(&j.pilha[0]);
